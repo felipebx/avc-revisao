@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discussão em Sala — Distúrbios Neurológicos · AVC</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-900: #04342C;
+  --green-800: #085041;
+  --green-700: #0F6E56;
+  --green-500: #1D9E75;
+  --green-300: #5DCAA5;
+  --green-100: #9FE1CB;
+  --green-50:  #E1F5EE;
+  --amber-500: #EF9F27;
+  --amber-100: #FAC775;
+  --amber-50:  #FAEEDA;
+  --red-500:   #E24B4A;
+  --red-50:    #FCEBEB;
+  --blue-500:  #378ADD;
+  --blue-50:   #E6F1FB;
+  --gray-900:  #1a1f1c;
+  --gray-800:  #232926;
+  --gray-700:  #2d342f;
+  --gray-600:  #3d4540;
+  --gray-400:  #7a857d;
+  --gray-200:  #c8cfc9;
+  --gray-100:  #e8ede9;
+  --gray-50:   #f4f7f5;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans:  'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--sans);
+  background: var(--gray-900);
+  color: var(--gray-100);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--gray-800);
+  border-bottom: 1px solid var(--gray-700);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.logo-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--green-500);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.5;transform:scale(.85)}
+}
+.logo-text {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--gray-100);
+  letter-spacing: .01em;
+}
+.logo-sub {
+  font-size: .7rem;
+  color: var(--gray-400);
+  font-weight: 400;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: block;
+  line-height: 1;
+  margin-top: 1px;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.q-badge {
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--green-300);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.header-progress {
+  display: flex;
+  gap: 5px;
+}
+.prog-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gray-600);
+  transition: background .3s;
+}
+.prog-dot.done { background: var(--green-500); }
+.prog-dot.active { background: var(--green-300); box-shadow: 0 0 0 2px rgba(93,202,165,.35); }
+
+/* ─── MAIN LAYOUT ─── */
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+/* ─── QUESTION CARD ─── */
+.q-card {
+  background: var(--gray-800);
+  border: 1px solid var(--gray-700);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+.q-card-top {
+  padding: 2rem 2.5rem 1.5rem;
+  border-bottom: 1px solid var(--gray-700);
+}
+.q-meta-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1.25rem;
+}
+.q-num-pill {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--green-900);
+  color: var(--green-300);
+  border: 1px solid var(--green-800);
+}
+.q-type-pill {
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.type-caso   { background: rgba(55,138,221,.12); color: #7EB8F0; border: 1px solid rgba(55,138,221,.25); }
+.type-afirm  { background: rgba(239,159,39,.1);  color: var(--amber-100); border: 1px solid rgba(239,159,39,.25); }
+.type-enf    { background: rgba(93,202,165,.1);  color: var(--green-300); border: 1px solid rgba(93,202,165,.25); }
+
+.q-stem {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--gray-100);
+  font-weight: 400;
+}
+.q-intro-box {
+  margin: 1rem 0 .5rem;
+  padding: .85rem 1.1rem;
+  background: rgba(29,158,117,.08);
+  border-left: 3px solid var(--green-500);
+  border-radius: 0 8px 8px 0;
+  font-size: .95rem;
+  color: var(--gray-200);
+  line-height: 1.7;
+}
+.assertions-list {
+  list-style: none;
+  margin: 1rem 0 .5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.assertions-list li {
+  font-size: .95rem;
+  color: var(--gray-200);
+  line-height: 1.65;
+  padding: .6rem .9rem;
+  background: rgba(255,255,255,.03);
+  border-radius: 8px;
+  border: 1px solid var(--gray-700);
+}
+.assert-label { color: var(--green-300); font-weight: 600; margin-right: .4rem; }
+
+/* ─── OPTIONS ─── */
+.options-panel {
+  padding: 1.5rem 2.5rem;
+}
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .9rem;
+  padding: .9rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--gray-700);
+  margin-bottom: .6rem;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+  position: relative;
+  overflow: hidden;
+}
+.option-item:hover { border-color: var(--gray-600); background: rgba(255,255,255,.025); }
+.option-letter {
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--gray-400);
+  min-width: 22px;
+  line-height: 1.55;
+  transition: color .3s;
+  flex-shrink: 0;
+}
+.option-text {
+  font-size: .95rem;
+  color: var(--gray-200);
+  line-height: 1.6;
+  transition: color .3s;
+}
+
+/* revealed states */
+.option-item.correct {
+  border-color: var(--green-500);
+  background: rgba(29,158,117,.12);
+  animation: popIn .4s cubic-bezier(.175,.885,.32,1.275);
+}
+.option-item.correct .option-letter { color: var(--green-300); }
+.option-item.correct .option-text   { color: var(--green-50); }
+.option-item.wrong {
+  border-color: var(--gray-600);
+  opacity: .45;
+}
+@keyframes popIn {
+  0%  { transform: scale(.98); }
+  60% { transform: scale(1.01); }
+  100%{ transform: scale(1); }
+}
+.correct-icon {
+  position: absolute;
+  right: 1rem; top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--green-300);
+  display: none;
+}
+.option-item.correct .correct-icon { display: block; }
+
+/* ─── JUSTIFICATION ─── */
+.justification {
+  margin: 0 2.5rem 2rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 12px;
+  background: rgba(29,158,117,.07);
+  border: 1px solid rgba(29,158,117,.25);
+  display: none;
+  animation: fadeSlide .45s ease;
+}
+@keyframes fadeSlide {
+  from { opacity:0; transform:translateY(-8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.justification.visible { display: block; }
+.just-header {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .75rem;
+}
+.just-icon { font-size: 1rem; }
+.just-title {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--green-300);
+}
+.just-text {
+  font-size: .92rem;
+  color: var(--gray-200);
+  line-height: 1.75;
+}
+.just-text strong { color: var(--green-100); font-weight: 500; }
+
+/* ─── CONTROLS ─── */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-reveal {
+  background: var(--green-500);
+  color: #fff;
+  border-color: var(--green-500);
+}
+.btn-reveal:hover { background: var(--green-700); border-color: var(--green-700); }
+.btn-reveal:disabled { background: var(--gray-600); border-color: var(--gray-600); color: var(--gray-400); cursor: not-allowed; }
+.btn-outline {
+  background: transparent;
+  color: var(--gray-200);
+  border-color: var(--gray-600);
+}
+.btn-outline:hover { background: var(--gray-700); border-color: var(--gray-500); }
+.btn-outline:disabled { opacity: .35; cursor: not-allowed; }
+.btn-timer {
+  background: transparent;
+  color: var(--amber-100);
+  border-color: rgba(239,159,39,.35);
+}
+.btn-timer:hover { background: rgba(239,159,39,.08); }
+.btn-timer.running { background: rgba(239,159,39,.1); }
+
+/* ─── TIMER ─── */
+.timer-display {
+  display: none;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem 1rem;
+  background: rgba(239,159,39,.1);
+  border: 1px solid rgba(239,159,39,.3);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--amber-100);
+  letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+}
+.timer-display.show { display: flex; }
+.timer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber-500); animation: pulse 1s infinite; }
+.timer-display.urgent { color: #F0997B; border-color: rgba(216,90,48,.4); background: rgba(216,90,48,.1); }
+.timer-display.urgent .timer-dot { background: #D85A30; }
+
+/* ─── SCOREBOARD ─── */
+.scoreboard {
+  display: none;
+  text-align: center;
+  padding: 4rem 2rem;
+  animation: fadeSlide .5s ease;
+}
+.scoreboard.show { display: block; }
+.score-ornament {
+  font-family: var(--serif);
+  font-size: 5rem;
+  font-style: italic;
+  color: var(--green-500);
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+.score-headline {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--gray-100);
+  margin-bottom: .5rem;
+}
+.score-sub {
+  font-size: .95rem;
+  color: var(--gray-400);
+  margin-bottom: 2.5rem;
+}
+.score-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+}
+.score-tile {
+  background: var(--gray-800);
+  border: 1px solid var(--gray-700);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+}
+.score-tile-n {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--green-300);
+  margin-bottom: .25rem;
+}
+.score-tile-l {
+  font-size: .75rem;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.q-nav-dots {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.nav-dot-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray-600);
+  background: transparent;
+  color: var(--gray-400);
+  font-weight: 600;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.nav-dot-btn:hover { border-color: var(--green-500); color: var(--green-300); }
+
+/* ─── QUESTION NAV FOOTER ─── */
+.q-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+}
+.q-nav-label {
+  font-size: .82rem;
+  color: var(--gray-400);
+}
+
+/* ─── EMPTY CARD ─── */
+.hint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .9rem;
+  border-radius: 99px;
+  font-size: .78rem;
+  color: var(--gray-400);
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--gray-700);
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-600); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-logo">
+    <div class="logo-dot"></div>
+    <div>
+      <span class="logo-text">Distúrbios Neurológicos · AVC</span>
+      <span class="logo-sub">Discussão em Sala — 2º Bimestre</span>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span class="q-badge" id="header-q-label">Questão 1 de 5</span>
+    <div class="header-progress" id="prog-dots"></div>
+  </div>
+</header>
+
+<main class="main" id="main-area">
+
+  <!-- QUESTION VIEW -->
+  <div id="question-view">
+    <div class="q-card" id="q-card">
+      <div class="q-card-top">
+        <div class="q-meta-row">
+          <span class="q-num-pill" id="q-num-pill">Questão 1</span>
+          <span class="q-type-pill" id="q-type-pill"></span>
+        </div>
+        <div class="q-stem" id="q-stem"></div>
+        <div class="q-intro-box" id="q-intro" style="display:none"></div>
+        <ul class="assertions-list" id="q-assertions" style="display:none"></ul>
+      </div>
+      <div class="options-panel" id="q-options"></div>
+      <div class="justification" id="q-justification">
+        <div class="just-header">
+          <span class="just-icon">💡</span>
+          <span class="just-title">Justificativa</span>
+        </div>
+        <div class="just-text" id="just-text"></div>
+      </div>
+    </div>
+
+    <div class="q-footer">
+      <div class="controls">
+        <button class="btn btn-reveal" id="btn-reveal" onclick="revealAnswer()">
+          ▶ Revelar Gabarito
+        </button>
+        <button class="btn btn-timer" id="btn-timer" onclick="toggleTimer()">
+          ⏱ Cronômetro
+        </button>
+        <div class="timer-display" id="timer-display">
+          <div class="timer-dot"></div>
+          <span id="timer-text">02:00</span>
+        </div>
+        <span class="hint-chip" id="hint-chip">Discuta com a turma antes de revelar</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <button class="btn btn-outline" id="btn-prev" onclick="navigate(-1)">← Anterior</button>
+        <button class="btn btn-outline" id="btn-next" onclick="navigate(1)">Próxima →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCOREBOARD VIEW -->
+  <div id="score-view" class="scoreboard">
+    <div class="score-ornament">5/5</div>
+    <div class="score-headline">Revisão concluída</div>
+    <div class="score-sub">Todas as questões foram discutidas</div>
+    <div class="score-tiles">
+      <div class="score-tile"><div class="score-tile-n">5</div><div class="score-tile-l">questões</div></div>
+      <div class="score-tile"><div class="score-tile-n" style="color:var(--amber-100)">3</div><div class="score-tile-l">afirmações</div></div>
+      <div class="score-tile"><div class="score-tile-n" style="color:#7EB8F0">2</div><div class="score-tile-l">casos clínicos</div></div>
+    </div>
+    <div style="margin-bottom:1rem;font-size:.85rem;color:var(--gray-400)">Navegar para:</div>
+    <div class="q-nav-dots" id="nav-dots-score"></div>
+    <button class="btn btn-reveal" onclick="goToQ(0)" style="margin:0 auto">↩ Recomeçar</button>
+  </div>
+
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    type: "afirmacoes",
+    typeLabel: "Afirmações",
+    stem: "Sobre o Ataque Isquêmico Transitório (AIT), analise as afirmativas a seguir:",
+    assertions: [
+      { label: "I.", text: "O AIT é definido como déficit neurológico focal de início súbito com resolução completa em menos de 24 horas, sem evidência de infarto cerebral permanente à neuroimagem." },
+      { label: "II.", text: "O risco de AVC nos 3 meses subsequentes a um AIT é de 10 a 15%, o que justifica investigação e tratamento urgentes." },
+      { label: "III.", text: "Por apresentar resolução espontânea dos sintomas, o AIT dispensa avaliação com neuroimagem, sendo suficiente o acompanhamento ambulatorial eletivo." },
+      { label: "IV.", text: "A antiagregação plaquetária deve ser iniciada precocemente após o diagnóstico de AIT, visando reduzir o risco de AVC estabelecido." }
+    ],
+    question: "É correto apenas o que se afirma em:",
+    opts: ["I e III.", "II e III.", "I, II e IV.", "I, II, III e IV."],
+    correct: 2,
+    justification: "A alternativa <strong>C</strong> está correta. As afirmativas I, II e IV são verdadeiras. A afirmativa <strong>III está INCORRETA</strong>: o AIT é considerado sinal de alerta para AVC iminente, sendo obrigatória a avaliação urgente com neuroimagem para excluir infarto permanente e definir conduta terapêutica. A resolução espontânea não elimina o risco — o risco de AVC nas próximas 48 horas é elevado."
+  },
+  {
+    type: "caso",
+    typeLabel: "Caso Clínico",
+    stem: "Uma enfermeira está realizando atendimento pré-hospitalar a um paciente de 55 anos que apresentou, de forma súbita, incapacidade de elevar o braço direito quando solicitado a estender ambos os membros superiores com os olhos fechados, além de discurso com palavras trocadas e incompreensíveis. Ao avaliar a face, não identificou assimetria.",
+    question: "Com base na Escala de Cincinnati, qual é a conduta correta?",
+    opts: [
+      "Não acionar o SAMU, pois a face encontra-se normal, e a escala exige alteração nos 3 itens para configurar suspeita de AVC.",
+      "Acionar imediatamente o SAMU 192 e notificar o hospital de destino, pois a alteração em pelo menos 1 dos 3 itens da escala configura suspeita de AVC.",
+      "Aguardar o retorno espontâneo da força muscular por até 1 hora antes de acionar o serviço de emergência, uma vez que pode se tratar de AIT.",
+      "Aplicar os 3 itens da escala integralmente e registrar o resultado, encaminhando o paciente para avaliação médica no próximo dia útil."
+    ],
+    correct: 1,
+    justification: "A alternativa <strong>B</strong> está correta. A Escala de Cincinnati avalia face, braços e fala. A presença de alteração em <strong>qualquer um dos 3 itens</strong> configura suspeita de AVC, exigindo acionamento imediato do SAMU 192 e notificação prévia do hospital de destino. Neste caso, há dois itens alterados (debilidade de braço e fala anormal), o que reforça ainda mais a necessidade de ação imediata. <strong>Tempo é neurônio.</strong>"
+  },
+  {
+    type: "caso",
+    typeLabel: "Caso Clínico",
+    stem: "Um paciente de 60 anos, com AVC hemorrágico confirmado, foi submetido a craniotomia descompressiva há 6 horas. Durante a avaliação de enfermagem no pós-operatório imediato, o enfermeiro observa: Glasgow em queda progressiva (de 13 para 10 em 2 horas), pupila direita midriática e sem fotorreatividade, bradicardia com FC de 48 bpm, PA de 190/100 mmHg e frequência respiratória de 8 irpm.",
+    question: "Qual é a interpretação mais adequada e a conduta prioritária da enfermagem?",
+    opts: [
+      "Os sinais vitais são esperados no pós-operatório imediato de craniotomia; manter a monitorização e registrar os dados no prontuário para avaliação médica no próximo plantão.",
+      "O quadro é compatível com Tríade de Cushing, sinal de herniação cerebral iminente; comunicar imediatamente a equipe médica, manter cabeceira a 30 graus e preparar para osmoterapia de urgência.",
+      "A bradicardia e a hipertensão são efeitos esperados da anestesia geral; administrar atropina conforme protocolo de bradicardia e aguardar resolução espontânea.",
+      "A anisocoria isolada não tem valor clínico significativo no pós-operatório neurológico; a prioridade é o controle da dor e o conforto do paciente."
+    ],
+    correct: 1,
+    justification: "A alternativa <strong>B</strong> está correta. O conjunto de <strong>hipertensão arterial + bradicardia + bradipneia</strong> caracteriza a Tríade de Cushing, sinal clássico de hipertensão intracraniana grave com risco iminente de herniação cerebral. A anisocoria reforça o diagnóstico. A conduta prioritária é a comunicação imediata à equipe médica, cabeceira a 30° com alinhamento cervical neutro e preparo para osmoterapia. Trata-se de emergência neurocirúrgica absoluta."
+  },
+  {
+    type: "afirmacoes",
+    typeLabel: "Afirmações",
+    stem: "Sobre a trombólise no AVC isquêmico, analise as afirmativas:",
+    assertions: [
+      { label: "I.", text: "A tenecteplase na dose de 0,25 mg/kg IV em bolus único é recomendação Classe I pela Diretriz AHA/ASA 2026, com vantagem operacional sobre a alteplase por reduzir erros de administração e encurtar o tempo porta-agulha." },
+      { label: "II.", text: "A alteplase permanece uma opção válida, administrada na dose de 0,9 mg/kg IV, sendo 10% em bolus e 90% em infusão contínua por 60 minutos, com dose máxima de 90 mg." },
+      { label: "III.", text: "A dose de tenecteplase de 0,4 mg/kg é recomendada para pacientes com déficit neurológico mais grave, pois confere maior poder trombolítico sem aumento significativo do risco hemorrágico." },
+      { label: "IV.", text: "O mecanismo de ação dos trombolíticos consiste na conversão do plasminogênio em plasmina, enzima responsável pela degradação da fibrina do coágulo." }
+    ],
+    question: "É correto apenas o que se afirma em:",
+    opts: ["I e III.", "II e IV.", "I, II e IV.", "I, II, III e IV."],
+    correct: 2,
+    justification: "A alternativa <strong>C</strong> está correta. As afirmativas I, II e IV são verdadeiras. A afirmativa <strong>III está INCORRETA</strong>: a dose de 0,4 mg/kg de tenecteplase <strong>NÃO é recomendada</strong> — a Diretriz AHA/ASA 2026 a contraindica expressamente pelo aumento do risco hemorrágico sem benefício adicional comprovado. A dose recomendada é exclusivamente <strong>0,25 mg/kg (máximo 25 mg)</strong>."
+  },
+  {
+    type: "afirmacoes",
+    typeLabel: "Afirmações",
+    stem: "Um médico plantonista atende, em turnos diferentes, dois pacientes. O Paciente A (72 anos, hipertenso e diabético) apresenta hemiplegia à direita e afasia de início gradual durante o sono, sem cefaleia, Glasgow 14. TC: área hipodensa em território da artéria cerebral média esquerda. O Paciente B (60 anos, hipertenso não controlado) apresenta cefaleia súbita de intensidade máxima, vômitos em jato, Glasgow 9 e PA = 210/130 mmHg. TC: área hiperdensa intraparenquimatosa extensa em região frontoparietal direita.",
+    assertions: [
+      { label: "I.", text: "O Paciente A apresenta AVC isquêmico de provável etiologia trombótica, dado o início gradual durante o repouso, associado ao perfil de risco cardiovascular; o Paciente B apresenta AVC hemorrágico intraparenquimatoso, com a hiperdensidade na TC confirmando extravasamento de sangue fresco." },
+      { label: "II.", text: "A trombólise com tenecteplase está indicada para o Paciente A caso a janela terapêutica de 4,5 horas esteja preservada e não haja contraindicações; para o Paciente B, a trombólise é absolutamente contraindicada pela confirmação de hemorragia na TC." },
+      { label: "III.", text: "O manejo do Paciente B inclui controle imediato da pressão arterial com meta de PAS < 140 mmHg em até 1 hora, suspensão de anticoagulantes, posicionamento com cabeceira a 30–45°, alinhamento cervical neutro e osmoterapia se houver sinais de hipertensão intracraniana." },
+      { label: "IV.", text: "A cefaleia intensa de início súbito, os vômitos em jato e o rebaixamento do nível de consciência apresentados pelo Paciente B são mais característicos do AVC isquêmico, enquanto a hemiplegia contralateral e a afasia são sinais exclusivos do AVC hemorrágico." }
+    ],
+    question: "Assinale a alternativa correta:",
+    opts: ["Apenas I e II estão corretas.", "Apenas II e III estão corretas.", "I, II e III estão corretas.", "I, II, III e IV estão corretas."],
+    correct: 2,
+    justification: "A alternativa <strong>C</strong> está correta. As afirmativas I, II e III são verdadeiras. A afirmativa <strong>IV está INCORRETA</strong>: cefaleia súbita intensa, vômitos em jato e rebaixamento do nível de consciência são sinais característicos do <strong>AVC hemorrágico</strong>, não do isquêmico. A hemiplegia e a afasia, por sua vez, não são exclusivas do hemorrágico — ocorrem em ambos os tipos conforme a topografia da lesão."
+  }
+];
+
+let current = 0;
+let revealed = new Array(QUESTIONS.length).fill(false);
+let timerInterval = null;
+let timerSeconds = 120;
+let timerRunning = false;
+
+function init() {
+  buildProgDots();
+  buildNavDots();
+  renderQ(0);
+}
+
+function buildProgDots() {
+  const c = document.getElementById('prog-dots');
+  c.innerHTML = '';
+  QUESTIONS.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'prog-dot' + (i === 0 ? ' active' : '');
+    d.id = 'pd-' + i;
+    c.appendChild(d);
+  });
+}
+
+function buildNavDots() {
+  const c = document.getElementById('nav-dots-score');
+  c.innerHTML = '';
+  QUESTIONS.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'nav-dot-btn';
+    b.textContent = i + 1;
+    b.onclick = () => goToQ(i);
+    c.appendChild(b);
+  });
+}
+
+function updateProgDots() {
+  QUESTIONS.forEach((_, i) => {
+    const d = document.getElementById('pd-' + i);
+    if (!d) return;
+    d.className = 'prog-dot' + (i === current ? ' active' : (revealed[i] ? ' done' : ''));
+  });
+}
+
+function renderQ(idx) {
+  current = idx;
+  const q = QUESTIONS[idx];
+  stopTimer();
+
+  document.getElementById('header-q-label').textContent = `Questão ${idx + 1} de ${QUESTIONS.length}`;
+  document.getElementById('q-num-pill').textContent = `Questão ${idx + 1}`;
+
+  const typePill = document.getElementById('q-type-pill');
+  typePill.textContent = q.typeLabel;
+  typePill.className = 'q-type-pill ' + (q.type === 'caso' ? 'type-caso' : q.type === 'afirmacoes' ? 'type-afirm' : 'type-enf');
+
+  document.getElementById('q-stem').innerHTML = q.stem;
+
+  const introEl = document.getElementById('q-intro');
+  if (q.intro) { introEl.style.display = 'block'; introEl.innerHTML = q.intro; }
+  else { introEl.style.display = 'none'; }
+
+  const assertEl = document.getElementById('q-assertions');
+  if (q.assertions) {
+    assertEl.style.display = 'flex';
+    assertEl.innerHTML = q.assertions.map(a =>
+      `<li><span class="assert-label">${a.label}</span>${a.text}</li>`
+    ).join('');
+  } else { assertEl.style.display = 'none'; }
+
+  if (q.question) {
+    const stem = document.getElementById('q-stem');
+    stem.innerHTML += `<br><br><em style="color:var(--gray-300)">${q.question}</em>`;
+  }
+
+  const optsEl = document.getElementById('q-options');
+  optsEl.innerHTML = q.opts.map((o, i) => `
+    <div class="option-item" id="opt-${i}">
+      <span class="option-letter">${String.fromCharCode(65 + i)})</span>
+      <span class="option-text">${o}</span>
+      <span class="correct-icon">✓</span>
+    </div>`
+  ).join('');
+
+  const just = document.getElementById('q-justification');
+  document.getElementById('just-text').innerHTML = q.justification;
+  just.classList.remove('visible');
+
+  document.getElementById('btn-reveal').disabled = false;
+  document.getElementById('btn-reveal').textContent = '▶ Revelar Gabarito';
+
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-next').textContent = idx === QUESTIONS.length - 1 ? 'Finalizar ✓' : 'Próxima →';
+
+  if (revealed[idx]) applyReveal(idx);
+
+  document.getElementById('question-view').style.display = 'block';
+  document.getElementById('score-view').classList.remove('show');
+
+  updateProgDots();
+  resetTimerUI();
+}
+
+function applyReveal(idx) {
+  const q = QUESTIONS[idx];
+  q.opts.forEach((_, i) => {
+    const el = document.getElementById('opt-' + i);
+    if (!el) return;
+    el.className = 'option-item ' + (i === q.correct ? 'correct' : 'wrong');
+    el.style.cursor = 'default';
+  });
+  document.getElementById('q-justification').classList.add('visible');
+  document.getElementById('btn-reveal').disabled = true;
+  document.getElementById('btn-reveal').textContent = '✓ Gabarito Revelado';
+  document.getElementById('hint-chip').style.display = 'none';
+}
+
+function revealAnswer() {
+  revealed[current] = true;
+  applyReveal(current);
+  updateProgDots();
+  stopTimer();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0) return;
+  if (next >= QUESTIONS.length) {
+    showScore();
+    return;
+  }
+  renderQ(next);
+}
+
+function goToQ(idx) {
+  document.getElementById('score-view').classList.remove('show');
+  document.getElementById('question-view').style.display = 'block';
+  renderQ(idx);
+}
+
+function showScore() {
+  stopTimer();
+  document.getElementById('question-view').style.display = 'none';
+  document.getElementById('score-view').classList.add('show');
+  document.getElementById('header-q-label').textContent = 'Revisão concluída';
+  QUESTIONS.forEach((_, i) => { const d = document.getElementById('pd-' + i); if (d) d.className = 'prog-dot done'; });
+}
+
+/* ─── TIMER ─── */
+function toggleTimer() {
+  if (timerRunning) { stopTimer(); } else { startTimer(); }
+}
+
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  const btn = document.getElementById('btn-timer');
+  const display = document.getElementById('timer-display');
+  btn.textContent = '⏹ Parar';
+  btn.classList.add('running');
+  display.classList.add('show');
+  display.classList.remove('urgent');
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateTimerDisplay();
+    if (timerSeconds <= 30) display.classList.add('urgent');
+    if (timerSeconds <= 0) { stopTimer(); }
+  }, 1000);
+  updateTimerDisplay();
+}
+
+function stopTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerRunning = false;
+  const btn = document.getElementById('btn-timer');
+  if (btn) { btn.textContent = '⏱ Cronômetro'; btn.classList.remove('running'); }
+}
+
+function resetTimerUI() {
+  timerSeconds = 120;
+  document.getElementById('timer-display').classList.remove('show', 'urgent');
+  document.getElementById('timer-text').textContent = '02:00';
+  const btn = document.getElementById('btn-timer');
+  if (btn) { btn.textContent = '⏱ Cronômetro'; btn.classList.remove('running'); }
+  document.getElementById('hint-chip').style.display = '';
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  document.getElementById('timer-text').textContent =
+    String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+init();
+</script>
+</body>
+</html>
